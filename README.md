@@ -59,6 +59,8 @@ It can also decrypt data **across machines and operating systems**: export the m
 
 > ¹ Safari requires Full Disk Access; enable it in System Settings → Privacy & Security → Full Disk Access if extraction returns empty results.
 >
+> ² On Windows, Chromium 127+ password values may use App-Bound Encryption (v20). Decrypting those passwords requires the ABE payload built via `make build-windows`; see [Building from source](#building-from-source).
+>
 > ³ These browsers ship only on Windows, but their data is **decryptable on any OS**: pull the files with `archive`, export the keys with `dumpkeys`, then decrypt on macOS or Linux with `restore` — see [Cross-host decryption](#cross-host-decryption).
 
 ## Getting Started
@@ -82,11 +84,27 @@ go build ./cmd/hack-browser-data/
 #### Cross-platform build
 
 ```bash
-# For Windows
+# For Windows (standard build, without Chromium 127+ App-Bound Encryption)
 GOOS=windows GOARCH=amd64 go build ./cmd/hack-browser-data/
 
 # For Linux
 GOOS=linux GOARCH=amd64 go build ./cmd/hack-browser-data/
+```
+
+#### Windows build with App-Bound Encryption
+
+Chrome / Chrome Beta / Edge / Brave / CocCoc 127+ and later store password and cookie values using App-Bound Encryption. Password extraction requires the ABE payload for Chromium 127+ v20 values. Zig 0.13+ is the recommended C toolchain.
+
+```bash
+# 1. Install Zig
+brew install zig                 # macOS
+scoop install zig                # Windows (Scoop)
+
+# 2. Build the payload
+make payload
+
+# 3. Build the Windows executable with the payload embedded
+make build-windows
 ```
 
 ## Usage
