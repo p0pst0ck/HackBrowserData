@@ -56,7 +56,5 @@ func TestZeroIsNone(t *testing.T) {
 }
 
 func TestNames(t *testing.T) {
-	assert.Equal(t, []string{
-		"password", "cookie", "bookmark", "history", "download", "creditcard", "extension", "localstorage", "sessionstorage",
-	}, Names())
+	assert.Equal(t, []string{"password"}, Names())
 }

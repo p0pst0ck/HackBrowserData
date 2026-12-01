@@ -39,18 +39,18 @@ func restoreFixture(t *testing.T) (keys, dataZip string) {
 func TestRunRestore_FromADataZip(t *testing.T) {
 	keys, dataZip := restoreFixture(t)
 	out := t.TempDir()
-	flags := app.RestoreFlags{KeyFile: keys, DataZip: dataZip, Categories: "cookie", Output: app.OutputFlags{Format: "json", Dir: out}}
+	flags := app.RestoreFlags{KeyFile: keys, DataZip: dataZip, Categories: "password", Output: app.OutputFlags{Format: "json", Dir: out}}
 	require.NoError(t, runRestore(context.Background(), io.Discard, flags))
-	cookies, err := os.ReadFile(filepath.Join(out, "cookie.json"))
+	cookies, err := os.ReadFile(filepath.Join(out, "password.json"))
 	require.NoError(t, err)
-	assert.Contains(t, string(cookies), `"value": "theme=dark"`)
+	assert.Contains(t, string(cookies), `"password": "correct-horse-battery-staple"`)
 }
 
 // TestRunRestore_FailsWhenItsOutputCannotBeWritten: the run's own error is in its Summary, which the command returns.
 func TestRunRestore_FailsWhenItsOutputCannotBeWritten(t *testing.T) {
 	keys, dataZip := restoreFixture(t)
 	out := t.TempDir()
-	require.NoError(t, os.Mkdir(filepath.Join(out, "cookie.json"), 0o700))
-	flags := app.RestoreFlags{KeyFile: keys, DataZip: dataZip, Categories: "cookie", Output: app.OutputFlags{Format: "json", Dir: out}}
+	require.NoError(t, os.Mkdir(filepath.Join(out, "password.json"), 0o700))
+	flags := app.RestoreFlags{KeyFile: keys, DataZip: dataZip, Categories: "password", Output: app.OutputFlags{Format: "json", Dir: out}}
 	require.Error(t, runRestore(context.Background(), io.Discard, flags))
 }

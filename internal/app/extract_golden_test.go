@@ -88,7 +88,7 @@ func assertExtractGoldens(t *testing.T, prefix string, run func(t *testing.T, fo
 			got := golden.ConcatDir(t, out)
 			if testCase.jsonFallback {
 				golden.AssertJSONFallback(t, out, run(t, "json"))
-				got = golden.ConcatFiles(t, out, "cookie.json")
+				got = golden.ConcatFiles(t, out, "password.json")
 			}
 			golden.Assert(t, prefix+"-"+testCase.format+".golden", got)
 		})

@@ -18,7 +18,7 @@ func newRestoreCommand() *cobra.Command {
 		Use:   "restore",
 		Short: "Decrypt copied profile data using exported master keys",
 		Example: `  hack-browser-data restore --keys keys.json --data-zip data.zip
-  hack-browser-data restore --keys keys.json --data-dir ./data -b chrome -c cookie
+  hack-browser-data restore --keys keys.json --data-dir ./data -b chrome -c password
   hack-browser-data restore --keys keys.json --data-dir ./chrome-userdata -b chrome
   ssh origin "hack-browser-data dumpkeys" | hack-browser-data restore --keys - --data-zip data.zip`,
 		RunE: func(command *cobra.Command, args []string) error {

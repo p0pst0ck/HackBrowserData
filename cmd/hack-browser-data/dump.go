@@ -22,9 +22,8 @@ func newDumpCommand() *cobra.Command {
 		Use:   "dump",
 		Short: "Extract and decrypt browser data (default command)",
 		Example: `  hack-browser-data dump
-  hack-browser-data dump -b chrome -c password,cookie
+  hack-browser-data dump -b chrome -c password
   hack-browser-data dump -b chrome -f json -d output
-  hack-browser-data dump -f cookie-editor
   hack-browser-data dump --zip`,
 		RunE: func(command *cobra.Command, args []string) error {
 			return runDump(command.Context(), command.ErrOrStderr(), flags, keychainFlags, firefoxFlags)

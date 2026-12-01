@@ -59,17 +59,14 @@ func TestExportGolden(t *testing.T) {
 		{
 			format:        "csv",
 			fileExtension: "csv",
-			urlForms:      []exportURLForm{{file: "cookie.csv"}, {file: "history.csv"}},
 		},
 		{
 			format:        "json",
 			fileExtension: "json",
-			urlForms:      []exportURLForm{{file: "cookie.json", escaped: true}, {file: "history.json", escaped: true}},
 		},
 		{
 			format:        "cookie-editor",
 			fileExtension: "json",
-			urlForms:      []exportURLForm{{file: "cookie.json"}, {file: "history.json", escaped: true}},
 			jsonFallback:  true,
 		},
 	}
@@ -83,7 +80,7 @@ func TestExportGolden(t *testing.T) {
 				jsonDir := filepath.Join(t.TempDir(), "results")
 				exportWrite(t, jsonDir, "json", false, profileExports())
 				golden.AssertJSONFallback(t, dir, jsonDir)
-				got = golden.ConcatFiles(t, dir, "cookie.json")
+				got = golden.ConcatFiles(t, dir, "password.json")
 			}
 			golden.Assert(t, "export-"+testCase.format+".golden", got)
 			assert.Equal(t, exportCategoryFiles(testCase.fileExtension, category.All()...), exportDirFiles(t, dir))
@@ -94,7 +91,7 @@ func TestExportGolden(t *testing.T) {
 
 			sparse := filepath.Join(t.TempDir(), "sparse")
 			exportWrite(t, sparse, testCase.format, false, sparseProfileExports())
-			assert.Equal(t, exportCategoryFiles(testCase.fileExtension, category.Password, category.LocalStorage), exportDirFiles(t, sparse))
+			assert.Equal(t, exportCategoryFiles(testCase.fileExtension, category.Password), exportDirFiles(t, sparse))
 		})
 	}
 

@@ -132,7 +132,7 @@ func TestRun_KeysAreRetrievedOncePerUserDataDir(t *testing.T) {
 		require.NoError(t, err, "keys are read from the dir's own snapshot")
 		return masterkey.Retrieval{Keys: browsertest.ChromiumKeys, Err: errors.New("v20: no ABE")}
 	})
-	categories := []category.Category{category.Cookie, category.Password}
+	categories := []category.Category{category.Password}
 
 	summary, out := run(t, keys, categories, chromeDirWithData(t, "chrome"))
 
@@ -140,10 +140,10 @@ func TestRun_KeysAreRetrievedOncePerUserDataDir(t *testing.T) {
 	require.Len(t, summary.DirFailures, 1, "a retrieval error is reported once, for the dir")
 	assert.Equal(t, browser.UserDataDirID("chrome"), summary.DirFailures[0].DirID)
 	require.ErrorContains(t, summary.DirFailures[0].Err, "v20: no ABE")
-	assert.Len(t, summary.Results, 4)
-	data, err := os.ReadFile(filepath.Join(out, "cookie.json"))
+	assert.Len(t, summary.Results, 2)
+	data, err := os.ReadFile(filepath.Join(out, "password.json"))
 	require.NoError(t, err)
-	assert.Contains(t, string(data), `"value": "theme=dark"`, "keys retrieved beside an error still decrypt")
+	assert.Contains(t, string(data), `"password": "correct-horse-battery-staple"`, "keys retrieved beside an error still decrypt")
 }
 
 // TestRun_HistoryNeverRetrievesKeys checks nothing to decrypt means no key retrieval, so no prompt on macOS.

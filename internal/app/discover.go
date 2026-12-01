@@ -45,7 +45,17 @@ func dropEmptyProfiles(dirs []browser.UserDataDir) []browser.UserDataDir {
 }
 
 func hasData(dir browser.UserDataDir, profile browser.Profile) bool {
-	for _, dataCategory := range category.All() {
+	for _, dataCategory := range []category.Category{
+		category.Password,
+		category.Cookie,
+		category.Bookmark,
+		category.History,
+		category.Download,
+		category.CreditCard,
+		category.Extension,
+		category.LocalStorage,
+		category.SessionStorage,
+	} {
 		sources, _ := lookupSources(dir, profile, dataCategory)
 		if len(sources) == 0 {
 			continue

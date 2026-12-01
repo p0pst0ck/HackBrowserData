@@ -7,7 +7,7 @@ Error: unknown browser "nosuch", available: all|<browsers>
 <usage: hack-browser-data dump>
 
 $ hack-browser-data dump -c nosuch
-Error: unknown category: "nosuch", available: all|password,cookie,bookmark,history,download,creditcard,extension,localstorage,sessionstorage
+Error: unknown category: "nosuch", available: all|password
 <usage: hack-browser-data dump>
 
 $ hack-browser-data dump -f xml
@@ -27,7 +27,7 @@ Error: unknown browser "nosuch", available: all|<browsers>
 <usage: hack-browser-data dumpkeys>
 
 $ hack-browser-data archive -c nosuch
-Error: unknown category: "nosuch", available: all|password,cookie,bookmark,history,download,creditcard,extension,localstorage,sessionstorage
+Error: unknown category: "nosuch", available: all|password
 <usage: hack-browser-data archive>
 
 $ hack-browser-data restore

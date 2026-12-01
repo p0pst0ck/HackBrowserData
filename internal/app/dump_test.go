@@ -16,11 +16,11 @@ import (
 )
 
 func TestValidateDump(t *testing.T) {
-	options, err := ValidateDump(DumpFlags{Browser: " Chrome ", Categories: "cookie, password,cookie", Output: OutputFlags{Format: "csv", Dir: "out"}})
+	options, err := ValidateDump(DumpFlags{Browser: " Chrome ", Categories: "password, password", Output: OutputFlags{Format: "csv", Dir: "out"}})
 	require.NoError(t, err)
 	require.Len(t, options.Browsers, 1)
 	assert.Equal(t, "chrome", options.Browsers[0].Name)
-	assert.Equal(t, []category.Category{category.Cookie, category.Password}, options.Categories, "a repeated category runs once")
+	assert.Equal(t, []category.Category{category.Password}, options.Categories, "a repeated category runs once")
 	assert.Equal(t, export.CSV, options.Output.Format)
 	assert.Equal(t, "out", options.Output.Dir)
 	assert.NotEmpty(t, options.HomeDir)
@@ -36,7 +36,7 @@ func TestValidateDump_RejectsBadInput(t *testing.T) {
 	require.NoError(t, os.WriteFile(file, nil, 0o600))
 	missing := filepath.Join(t.TempDir(), "missing")
 	for name, flags := range map[string]DumpFlags{
-		"unknown category":     {Categories: "cookie,bogus", Output: OutputFlags{Format: "json"}},
+		"unknown category":     {Categories: "password,bogus", Output: OutputFlags{Format: "json"}},
 		"no category":          {Categories: " , ", Output: OutputFlags{Format: "json"}},
 		"unknown format":       {Categories: "all", Output: OutputFlags{Format: "xml"}},
 		"unknown browser":      {Browser: "bogus", Categories: "all", Output: OutputFlags{Format: "json"}},

@@ -8,7 +8,7 @@
 
 # HackBrowserData
 
-**Decrypt and export passwords, cookies, history and more from 20 browsers on Windows, macOS and Linux.**
+**Decrypt and export passwords from 20 browsers on Windows, macOS and Linux.**
 
 [Website](https://hackbrowserdata.org) · [Docs](https://hackbrowserdata.org/getting-started/) · [Download](https://github.com/moonD4rk/HackBrowserData/releases/latest)
 
@@ -16,7 +16,7 @@
 
 </div>
 
-`HackBrowserData` is a command-line tool for decrypting and exporting browser data (passwords, history, cookies, bookmarks, credit cards, download history, localStorage, sessionStorage and extensions) from the browser. It supports the most popular Chromium-based browsers and Firefox on Windows, macOS and Linux, plus Safari on macOS.
+`HackBrowserData` is a command-line tool for decrypting and exporting passwords from the browser. It supports the most popular Chromium-based browsers and Firefox on Windows, macOS and Linux, plus Safari on macOS.
 
 It can also decrypt data **across machines and operating systems**: export the master keys on the origin host, then decrypt a copy of the data offline on any other host — even for a browser that the analyst host's OS cannot run (see [Cross-host decryption](#cross-host-decryption)).
 
@@ -27,14 +27,6 @@ It can also decrypt data **across machines and operating systems**: export the m
 | Category       | Chromium-based | Firefox | Safari |
 |:---------------|:--------------:|:-------:|:------:|
 | Password       |       ✅        |    ✅    |   ✅    |
-| Cookie         |       ✅        |    ✅    |   ✅    |
-| Bookmark       |       ✅        |    ✅    |   ✅    |
-| History        |       ✅        |    ✅    |   ✅    |
-| Download       |       ✅        |    ✅    |   ✅    |
-| Credit Card    |       ✅        |    -    |   -    |
-| Extension      |       ✅        |    ✅    |   ✅    |
-| LocalStorage   |       ✅        |    ✅    |   ✅    |
-| SessionStorage |       ✅        |    -    |   -    |
 
 ## Supported Browsers
 
@@ -67,8 +59,6 @@ It can also decrypt data **across machines and operating systems**: export the m
 
 > ¹ Safari requires Full Disk Access; enable it in System Settings → Privacy & Security → Full Disk Access if extraction returns empty results.
 >
-> ² On Windows, decrypting Chromium 127+ cookies (Chrome / Chrome Beta / Edge / Brave / CocCoc) requires the App-Bound Encryption payload built via `make build-windows` — see [Building from source](#building-from-source) below.
->
 > ³ These browsers ship only on Windows, but their data is **decryptable on any OS**: pull the files with `archive`, export the keys with `dumpkeys`, then decrypt on macOS or Linux with `restore` — see [Cross-host decryption](#cross-host-decryption).
 
 ## Getting Started
@@ -92,31 +82,12 @@ go build ./cmd/hack-browser-data/
 #### Cross-platform build
 
 ```bash
-# For Windows (standard build, no Chromium 127+ ABE cookie support)
+# For Windows
 GOOS=windows GOARCH=amd64 go build ./cmd/hack-browser-data/
 
 # For Linux
 GOOS=linux GOARCH=amd64 go build ./cmd/hack-browser-data/
 ```
-
-#### Windows build with App-Bound Encryption (optional)
-
-Chrome / Chrome Beta / Edge / Brave / CocCoc 127+ protect cookies with App-Bound Encryption. Decrypting those cookies requires a small C payload — [Zig](https://ziglang.org/) (0.13+) is the recommended C toolchain (the Makefile calls `zig cc`). MinGW-w64 `gcc` can also build the sources manually if you bypass `make payload`.
-
-```bash
-# 1. Install Zig
-brew install zig                 # macOS
-scoop install zig                # Windows (scoop)
-# or download from https://ziglang.org/download/
-
-# 2. Build the payload (outputs internal/abe/payload/abe_extractor_amd64.bin)
-make payload
-
-# 3. Build hack-browser-data.exe with the ABE payload embedded
-make build-windows
-```
-
-The resulting `hack-browser-data.exe` includes full ABE cookie decryption on Chromium 127+.
 
 ## Usage
 
@@ -142,9 +113,9 @@ Available Commands:
 
 Flags:
   -b, --browser string        target browser: all|chrome|firefox|edge|... (default "all")
-  -c, --category string       data categories (comma-separated): all|password,cookie,... (default "all")
+  -c, --category string       data categories (comma-separated): all|password (default "all")
   -d, --dir string            output directory (default "results")
-  -f, --format string         output format: csv|json|cookie-editor (default "json")
+  -f, --format string         output format: csv|json (default "json")
   -h, --help                  help for hack-browser-data
       --keychain-pw string    macOS keychain password (visible in ps and shell history)
       --keychain-pw-stdin     read the macOS keychain password from the first line of stdin
@@ -162,15 +133,13 @@ Running `hack-browser-data` without a subcommand defaults to `dump`.
 | Flag             | Short | Default   | Description                                                                                                                                |
 |------------------|-------|-----------|--------------------------------------------------------------------------------------------------------------------------------------------|
 | `--browser`      | `-b`  | `all`     | Target browser (all\|chrome\|firefox\|edge\|...)                                                                                           |
-| `--category`     | `-c`  | `all`     | Data categories, comma-separated (all\|password\|cookie\|bookmark\|history\|download\|creditcard\|extension\|localstorage\|sessionstorage) |
-| `--format`       | `-f`  | `json`    | Output format (csv\|json\|cookie-editor)                                                                                                   |
+| `--category`     | `-c`  | `all`     | Data categories, comma-separated (all\|password)                                                                                           |
+| `--format`       | `-f`  | `json`    | Output format (csv\|json)                                                                                                                   |
 | `--dir`          | `-d`  | `results` | Output directory                                                                                                                           |
 | `--profile-path` | `-p`  |           | Custom profile dir path, get with chrome://version                                                                                         |
 | `--keychain-pw`  |       |           | macOS keychain password (visible in `ps` and shell history)                                                                                |
 | `--keychain-pw-stdin` |  |           | Read the macOS keychain password from the first line of stdin                                                                              |
 | `--zip`          |       | `false`   | Compress output to zip                                                                                                                     |
-
-> `--format cookie-editor` writes cookies as a JSON array matching the Cookie-Editor browser extension's import format; every other category is written exactly as the `json` format writes it.
 
 ### Cross-host decryption
 
@@ -182,7 +151,7 @@ The workflow uses three commands and two transportable artifacts:
 |------|------|---------|----------|
 | 1 | origin | `dumpkeys` | `keys.json` — portable master keys |
 | 2 | origin | `archive` | `browser-data.zip` — only the files needed to decrypt |
-| 3 | analyst | `restore` | decrypted output (csv / json / cookie-editor) |
+| 3 | analyst | `restore` | decrypted output (csv / json) |
 
 ```bash
 # On the origin host (any OS) — export the keys and pack the data
@@ -208,7 +177,7 @@ Derives each Chromium installation's master keys on the origin host and writes t
 
 #### `archive` - Pack decryption-relevant files for transport
 
-Collects only the files a restore actually needs (cookies, login data, history, …) through the same locked-file bypass used for extraction, so live SQLite files are read safely on Windows. The zip is laid out as `<browser-key>/<User Data layout>`, so one archive can carry several browsers and restore stays unambiguous. Entry names are always forward-slash, so a Windows-produced archive restores on macOS / Linux.
+Collects only the password files a restore needs through the same locked-file bypass used for extraction, so live SQLite files are read safely on Windows. The zip is laid out as `<browser-key>/<User Data layout>`, so one archive can carry several browsers and restore stays unambiguous. Entry names are always forward-slash, so a Windows-produced archive restores on macOS / Linux.
 
 | Flag         | Short | Default            | Description                             |
 |--------------|-------|--------------------|-----------------------------------------|
@@ -232,7 +201,7 @@ Rebuilds each Chromium engine straight from `keys.json` and decrypts the supplie
 | `--data-dir` |       |            | Copied data dir (mutually exclusive with `--data-zip`)     |
 | `--browser`  | `-b`  |            | Restore only this browser; must match a vault in `--keys`  |
 | `--category` | `-c`  | `all`      | Data categories, comma-separated                           |
-| `--format`   | `-f`  | `json`     | Output format (csv\|json\|cookie-editor)                   |
+| `--format`   | `-f`  | `json`     | Output format (csv\|json)                                 |
 | `--dir`      | `-d`  | `results`  | Output directory                                           |
 | `--zip`      |       | `false`    | Compress output to zip                                     |
 
@@ -268,17 +237,14 @@ hack-browser-data version
 ### Examples
 
 ```bash
-# Extract all data from all browsers (default)
+# Extract passwords from all browsers (default)
 hack-browser-data
 
-# Extract specific browser and categories
-hack-browser-data dump -b chrome -c password,cookie
+# Extract passwords from a specific browser
+hack-browser-data dump -b chrome -c password
 
 # Export in CSV format to a custom directory (JSON is the default)
 hack-browser-data dump -b chrome -f csv -d output
-
-# Export cookies in CookieEditor format
-hack-browser-data dump -f cookie-editor
 
 # Compress output to zip
 hack-browser-data dump --zip

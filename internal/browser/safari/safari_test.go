@@ -5,7 +5,6 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
-	"strings"
 	"testing"
 	"time"
 
@@ -39,36 +38,14 @@ func sourcePaths(dir browser.UserDataDir, profile browser.Profile) map[category.
 }
 
 func TestSources_DefaultProfile(t *testing.T) {
-	assert.Equal(t, map[category.Category][]string{
-		category.History:  {"Safari/History.db"},
-		category.Cookie:   {containerDir + "/Cookies/Cookies.binarycookies", "Cookies/Cookies.binarycookies"},
-		category.Bookmark: {"Safari/Bookmarks.plist"},
-		category.Download: {"Safari/Downloads.plist"},
-		category.LocalStorage: {
-			containerDir + "/WebKit/WebsiteData/Default",
-		},
-		category.Extension: {
-			containerDir + "/Safari/AppExtensions/Extensions.plist",
-			containerDir + "/Safari/WebExtensions/Extensions.plist",
-		},
-	}, sourcePaths(libraryDir, defaultProfile))
+	assert.Equal(t, map[category.Category][]string{}, sourcePaths(libraryDir, defaultProfile))
 	passwordSources, supported := Sources(libraryDir, defaultProfile, category.Password)
 	require.True(t, supported)
 	assert.Empty(t, passwordSources, "passwords come from the keychain, not a file")
 }
 
 func TestSources_NamedProfile(t *testing.T) {
-	store := containerDir + "/WebKit/WebsiteDataStore/" + strings.ToLower(workUUID)
-	assert.Equal(t, map[category.Category][]string{
-		category.History:      {namedProfilesDir + "/" + workUUID + "/History.db"},
-		category.Cookie:       {store + "/Cookies/Cookies.binarycookies"},
-		category.Download:     {"Safari/Downloads.plist"},
-		category.LocalStorage: {store + "/Origins"},
-	}, sourcePaths(libraryDir, workProfile))
-
-	copied := browser.UserDataDir{Profiles: []browser.Profile{{Name: "default", RelativePath: "SafariCopy"}, workProfile}}
-	assert.Equal(t, []string{"SafariCopy/Downloads.plist"}, sourcePaths(copied, workProfile)[category.Download],
-		"a named profile's downloads sit in the default profile's dir, whatever -p named it")
+	assert.Equal(t, map[category.Category][]string{}, sourcePaths(libraryDir, workProfile))
 }
 
 func snapshotOf(t *testing.T, files map[string]string) snapshot.Snapshot {

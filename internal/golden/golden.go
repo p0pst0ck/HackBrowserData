@@ -78,13 +78,20 @@ func DirFiles(t testing.TB, dir string) map[string]string {
 	return files
 }
 
-// AssertJSONFallback checks every file but cookie.json against the json output: Cookie-Editor formats only cookies.
+// AssertJSONFallback checks every file other than category-specific special formats against the JSON output.
 func AssertJSONFallback(t testing.TB, cookieEditorDir, jsonDir string) {
 	t.Helper()
 	got, want := DirFiles(t, cookieEditorDir), DirFiles(t, jsonDir)
-	require.Contains(t, got, "cookie.json")
-	delete(got, "cookie.json")
-	delete(want, "cookie.json")
+	specialName := ""
+	for _, name := range []string{"cookie.json", "password.json"} {
+		if _, ok := got[name]; ok {
+			specialName = name
+			break
+		}
+	}
+	require.NotEmpty(t, specialName)
+	delete(got, specialName)
+	delete(want, specialName)
 	assert.Equal(t, want, got)
 }
 

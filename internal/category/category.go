@@ -44,7 +44,7 @@ func (c Category) String() string {
 }
 
 func All() []Category {
-	return []Category{Password, Cookie, Bookmark, History, Download, CreditCard, Extension, LocalStorage, SessionStorage}
+	return []Category{Password}
 }
 
 func Names() []string {

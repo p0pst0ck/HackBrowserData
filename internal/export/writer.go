@@ -80,14 +80,31 @@ func (w *Writer) write(dataCategory category.Category, records []record.Record) 
 // Close completes the files even after a failed Write, so they keep what was written; only a clean run fills Listing.
 func (w *Writer) Close() error {
 	var (
-		errs  []error
-		files []File
+		errs   []error
+		files  []File
+		extras []category.Category
 	)
+	closed := make(map[category.Category]bool)
 	for _, dataCategory := range category.All() {
 		if file, ok := w.files[dataCategory]; ok {
 			errs = append(errs, file.close())
 			files = append(files, File{Name: file.name, Count: file.count})
+			closed[dataCategory] = true
 		}
+	}
+	for dataCategory := range w.files {
+		if closed[dataCategory] {
+			continue
+		}
+		extras = append(extras, dataCategory)
+	}
+	sort.Slice(extras, func(i, j int) bool {
+		return extras[i].String() < extras[j].String()
+	})
+	for _, dataCategory := range extras {
+		file := w.files[dataCategory]
+		errs = append(errs, file.close())
+		files = append(files, File{Name: file.name, Count: file.count})
 	}
 	if err := errors.Join(errs...); err != nil {
 		return err

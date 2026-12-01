@@ -14,7 +14,7 @@ func newArchiveCommand() *cobra.Command {
 		Use:   "archive",
 		Short: "Pack decryption-relevant profile files into a zip for cross-host restore",
 		Example: `  hack-browser-data archive
-  hack-browser-data archive -b chrome -c cookie -o chrome-cookies.zip`,
+  hack-browser-data archive -b chrome -c password -o chrome-passwords.zip`,
 		RunE: func(command *cobra.Command, args []string) error {
 			options, err := app.ValidateArchive(flags)
 			if err != nil {

@@ -88,7 +88,7 @@ func TestArchiveGolden(t *testing.T) {
 		categories string
 	}{
 		{name: "all", golden: "archive-all.golden", categories: "all"},
-		{name: "cookie", golden: "archive-cookie.golden", categories: "cookie"},
+		{name: "password", golden: "archive-password.golden", categories: "password"},
 	}
 	for _, testCase := range tests {
 		testCase := testCase
@@ -109,8 +109,7 @@ func TestArchiveGolden(t *testing.T) {
 				assert.NotEqual(t, "LOCK", path.Base(name))
 				assert.Falsef(t, strings.HasPrefix(name, prefix+"System Profile/"), "entry %q comes from a skipped profile", name)
 			}
-			assert.Contains(t, names, prefix+"Default/Network/Cookies")
-			assert.Contains(t, names, prefix+"Default/Network/Cookies-wal")
+			assert.Contains(t, names, prefix+"Default/Login Data")
 			assert.NotContains(t, names, prefix+"Default/Favicons")
 		})
 	}

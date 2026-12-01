@@ -19,11 +19,11 @@ Available Commands:
 
 Flags:
   -b, --browser string                   target browser: all|<browsers> (default "all")
-  -c, --category string                  data categories (comma-separated): all|password,cookie,bookmark,history,download,creditcard,extension,localstorage,sessionstorage (default "all")
+  -c, --category string                  data categories (comma-separated): all|password (default "all")
   -d, --dir string                       output directory (default "results")
       --firefox-pw string                Firefox primary password (visible in ps and shell history)
       --firefox-pw-stdin[=true|false]    read the Firefox primary password from the first line of stdin
-  -f, --format string                    output format: csv|json|cookie-editor (default "json")
+  -f, --format string                    output format: csv|json (default "json")
   -h, --help[=true|false]                help for hack-browser-data
       --keychain-pw string               macOS keychain password (visible in ps and shell history)
       --keychain-pw-stdin[=true|false]   read the macOS keychain password from the first line of stdin
@@ -41,18 +41,17 @@ Usage:
 
 Examples:
   hack-browser-data dump
-  hack-browser-data dump -b chrome -c password,cookie
+  hack-browser-data dump -b chrome -c password
   hack-browser-data dump -b chrome -f json -d output
-  hack-browser-data dump -f cookie-editor
   hack-browser-data dump --zip
 
 Flags:
   -b, --browser string                   target browser: all|<browsers> (default "all")
-  -c, --category string                  data categories (comma-separated): all|password,cookie,bookmark,history,download,creditcard,extension,localstorage,sessionstorage (default "all")
+  -c, --category string                  data categories (comma-separated): all|password (default "all")
   -d, --dir string                       output directory (default "results")
       --firefox-pw string                Firefox primary password (visible in ps and shell history)
       --firefox-pw-stdin[=true|false]    read the Firefox primary password from the first line of stdin
-  -f, --format string                    output format: csv|json|cookie-editor (default "json")
+  -f, --format string                    output format: csv|json (default "json")
   -h, --help[=true|false]                help for dump
       --keychain-pw string               macOS keychain password (visible in ps and shell history)
       --keychain-pw-stdin[=true|false]   read the macOS keychain password from the first line of stdin
@@ -89,11 +88,11 @@ Usage:
 
 Examples:
   hack-browser-data archive
-  hack-browser-data archive -b chrome -c cookie -o chrome-cookies.zip
+  hack-browser-data archive -b chrome -c password -o chrome-passwords.zip
 
 Flags:
   -b, --browser string      target browser: all|<browsers> (default "all")
-  -c, --category string     data categories (comma-separated): all|password,cookie,bookmark,history,download,creditcard,extension,localstorage,sessionstorage (default "all")
+  -c, --category string     data categories (comma-separated): all|password (default "all")
   -h, --help[=true|false]   help for archive
   -o, --output string       output archive of decryption-relevant browser files (default "browser-data.zip")
 
@@ -107,17 +106,17 @@ Usage:
 
 Examples:
   hack-browser-data restore --keys keys.json --data-zip data.zip
-  hack-browser-data restore --keys keys.json --data-dir ./data -b chrome -c cookie
+  hack-browser-data restore --keys keys.json --data-dir ./data -b chrome -c password
   hack-browser-data restore --keys keys.json --data-dir ./chrome-userdata -b chrome
   ssh origin "hack-browser-data dumpkeys" | hack-browser-data restore --keys - --data-zip data.zip
 
 Flags:
   -b, --browser string          restore only this browser (optional; must match a vault in --keys)
-  -c, --category string         data categories (comma-separated): all|password,cookie,bookmark,history,download,creditcard,extension,localstorage,sessionstorage (default "all")
+  -c, --category string         data categories (comma-separated): all|password (default "all")
       --data-dir string         copied profile data dir (archive layout, or one browser's User Data with -b)
       --data-zip string         zip produced by the archive command (alternative to --data-dir)
   -d, --dir string              output directory (default "results")
-  -f, --format string           output format: csv|json|cookie-editor (default "json")
+  -f, --format string           output format: csv|json (default "json")
   -h, --help[=true|false]       help for restore
       --keys string             keys file from dumpkeys (use - for stdin)
       --max-storage-value int   max storage value chars, 0=unlimited (default 2048)
